@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>テットウ アウン | ポートフォリオ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --surface-color: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent-bg: #f1f5f9;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ヘッダー・ナビゲーション */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      color: var(--text-main) !important;
+      font-size: 0.875rem !important;
+    }
+
+    .nav-github:hover {
+      border-color: var(--primary);
+      color: var(--primary) !important;
+    }
+
+    /* ヒーローセクション */
+    .hero {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border-bottom: 1px solid var(--border-color);
+      padding: 4.5rem 1.5rem 4rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 0.35rem 1rem;
+      border-radius: 9999px;
+      margin-bottom: 1.25rem;
+      border: 1px solid #bfdbfe;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 2.75rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-catchphrase {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-main);
+      background-color: var(--surface-color);
+      display: inline-block;
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    /* メインコンテンツ共通 */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    section {
+      margin-bottom: 4.5rem;
+      scroll-margin-top: 5rem;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.75rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--primary);
+      display: inline-block;
+    }
+
+    /* 自己紹介セクション */
+    .about-card {
+      background-color: var(--surface-color);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .about-message {
+      font-size: 1rem;
+      margin-bottom: 1.75rem;
+      color: var(--text-main);
+    }
+
+    .about-message p + p {
+      margin-top: 0.85rem;
+    }
+
+    .profile-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.5rem;
+    }
+
+    .profile-item dt {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .profile-item dd {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-main);
+    }
+
+    /* プロジェクトセクション */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background-color: var(--surface-color);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+    }
+
+
+
+    .project-body {
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .project-header {
+      margin-bottom: 0.9rem;
+    }
+
+    .project-category {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .project-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 1.25rem;
+      background-color: var(--bg-color);
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+
+    .feature-list li {
+      position: relative;
+      padding-left: 1.1rem;
+      margin-bottom: 0.45rem;
+      color: var(--text-muted);
+    }
+
+    .feature-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-list li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .project-effort {
+      background-color: var(--primary-light);
+      border-left: 3px solid var(--primary);
+      padding: 0.9rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 1.35rem;
+      font-size: 0.9rem;
+    }
+
+    .project-effort-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .project-effort p {
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .tech-tag {
+      font-size: 0.8rem;
+      font-weight: 500;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--surface-color);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-color);
+      border-color: #cbd5e1;
+    }
+
+    /* スキル・資格セクション */
+    .skills-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill-box {
+      background-color: var(--surface-color);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+    }
+
+    .skill-box h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .skill-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .skill-badge {
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+    }
+
+    .cert-list {
+      list-style: none;
+    }
+
+    .cert-list li {
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--border-color);
+      font-weight: 500;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .cert-list li:first-child {
+      padding-top: 0;
+    }
+
+    .cert-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cert-icon {
+      color: var(--primary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* フッター */
+    footer {
+      text-align: center;
+      padding: 2.25rem 1.5rem;
+      border-top: 1px solid var(--border-color);
+      background-color: var(--surface-color);
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    .footer-links {
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* スマートフォン向け調整 */
+    @media (max-width: 640px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 0.85rem 1rem;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.9rem 1.1rem;
+        font-size: 0.9rem;
+      }
+
+      .hero {
+        padding: 3rem 1rem 2.75rem;
+      }
+
+      .hero-catchphrase {
+        font-size: 0.98rem;
+        padding: 0.75rem 1rem;
+      }
+
+      main {
+        padding: 2.25rem 1rem 3.5rem;
+      }
+
+      .about-card,
+      .skill-box {
+        padding: 1.5rem;
+      }
+
+      .project-body {
+        padding: 1.5rem;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ヘッダー -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">テットウ アウン</a>
+      <nav aria-label="メインナビゲーション">
+        <ul class="nav-links">
+          <li><a href="#about">自己紹介</a></li>
+          <li><a href="#projects">プロジェクト</a></li>
+          <li><a href="#skills">スキル・資格</a></li>
+          <li><a href="https://github.com/NgaYoteTeeBaYin" target="_blank" rel="noopener noreferrer" class="nav-github">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ヒーローセクション -->
+  <div class="hero">
+    <div class="hero-inner">
+      <span class="role-badge">目指す職種：プログラマ ／ AI・データサイエンス系エンジニア</span>
+      <h1>テットウ アウン</h1>
+      <p class="hero-sub">横浜システム工学院専門学校 AI・データサイエンス科<br>（2028年3月卒業予定）</p>
+      <p class="hero-catchphrase">「好奇心が強くて、興味を持ったことは自分で試してみるタイプです。」</p>
+    </div>
+  </div>
+
+  <!-- メインコンテンツ -->
+  <main>
+
+    <!-- 自己紹介セクション -->
+    <section id="about">
+      <h2 class="section-title">自己紹介</h2>
+      <div class="about-card">
+        <div class="about-message">
+          <p>
+            ミャンマー出身のテットウ アウンです。横浜システム工学院専門学校のAI・データサイエンス科で、プログラミングやデータベースの基礎を勉強しています。
+          </p>
+          <p>
+            好奇心が強く、気になったことや面白そうだと思ったものは、まず自分で作ってみるようにしています。趣味はチェスで、目隠しチェスも練習しています。日本語を長く勉強してきたので、日本でその力を活かして働きたいです。
+          </p>
+        </div>
+        <dl class="profile-list">
+          <div class="profile-item">
+            <dt>氏名</dt>
+            <dd>テットウ アウン</dd>
+          </div>
+          <div class="profile-item">
+            <dt>出身</dt>
+            <dd>ミャンマー</dd>
+          </div>
+          <div class="profile-item">
+            <dt>所属</dt>
+            <dd>横浜システム工学院専門学校<br>AI・データサイエンス科<br>（2028年3月卒業予定）</dd>
+          </div>
+          <div class="profile-item">
+            <dt>志望職種</dt>
+            <dd>プログラマ ／ AI・データサイエンス系エンジニア</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- プロジェクトセクション -->
+    <section id="projects">
+      <h2 class="section-title">プロジェクト</h2>
+      <div class="projects-grid">
+
+        <!-- プロジェクト1 -->
+        <article class="project-card">
+          <div class="project-body">
+            <div>
+              <div class="project-header">
+                <span class="project-category">ブラウザゲーム開発</span>
+                <h3 class="project-title">Apex Blaster</h3>
+              </div>
+              <p class="project-desc">
+                HTMLとJavaScript（Canvas）で作った2D宇宙シューティングゲームです。AIに相談して書き方を調べながら、ゲームの仕組みやバランスを自分で考えて作り上げました。
+              </p>
+              <ul class="feature-list">
+                <li>ステージ制、個性のある4種類のボス戦</li>
+                <li>シールド、パワーアップ、緊急回避用のスペースボム</li>
+                <li>スクラップを集めて自機を強化できるショップ機能</li>
+                <li>日本語／英語の言語切り替え機能</li>
+              </ul>
+              <div class="project-effort">
+                <span class="project-effort-title">工夫した点・苦労した点</span>
+                <p>当たり判定の仕組みを作るのが難しく、何度もテストして調整しました。途中で何度も止まりそうになりましたが、最後まで完成させました。</p>
+              </div>
+              <div class="tech-tags">
+                <span class="tech-tag">HTML</span>
+                <span class="tech-tag">CSS</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Canvas</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://ngayoteteebayin.github.io/apex-blaster/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">ブラウザで遊ぶ</a>
+              <a href="https://github.com/NgaYoteTeeBaYin/apex-blaster" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHubを見る</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- プロジェクト2 -->
+        <article class="project-card">
+          <div class="project-body">
+            <div>
+              <div class="project-header">
+                <span class="project-category">画像認識・操作ツール</span>
+                <h3 class="project-title">Finger Tracker</h3>
+              </div>
+              <p class="project-desc">
+                Pythonと画像認識ライブラリを使って作った、手のジェスチャーでマウスを操作するツールです。AIを活用してコードの組み立て方を学びながら、自分で試して作り上げました。
+              </p>
+              <ul class="feature-list">
+                <li>手のひらを動かしてカーソル移動</li>
+                <li>つまむ動作でクリック、長押しでドラッグ</li>
+                <li>2本指で画面スクロール</li>
+                <li>L字のつまみ動作でズーム操作</li>
+              </ul>
+              <div class="project-effort">
+                <span class="project-effort-title">工夫した点・苦労した点</span>
+                <p>手の動きをそのままカーソルにすると震えてしまうので、動きをなめらかにする工夫を入れました。映画のインターフェースに憧れて、「自分でも作れるか試したい」と思って作り始めました。</p>
+              </div>
+              <div class="tech-tags">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">OpenCV</span>
+                <span class="tech-tag">MediaPipe Hands</span>
+                <span class="tech-tag">pynput</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/NgaYoteTeeBaYin/finger-tracker" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHubを見る</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- スキル・資格セクション -->
+    <section id="skills">
+      <h2 class="section-title">スキル・資格</h2>
+      <div class="skills-wrapper">
+
+        <!-- スキル -->
+        <div class="skill-box">
+          <h3>技術スキル</h3>
+          <div class="skill-badges">
+            <span class="skill-badge">Python</span>
+            <span class="skill-badge">Java</span>
+            <span class="skill-badge">HTML / CSS / JavaScript</span>
+            <span class="skill-badge">データベースの基礎</span>
+          </div>
+        </div>
+
+        <!-- 資格 -->
+        <div class="skill-box">
+          <h3>保有資格</h3>
+          <ul class="cert-list">
+            <li><span class="cert-icon">✓</span>基本情報技術者試験（FE）</li>
+            <li><span class="cert-icon">✓</span>Python3エンジニア認定基礎試験</li>
+            <li><span class="cert-icon">✓</span>Webクリエイター能力認定試験（スタンダード）</li>
+            <li><span class="cert-icon">✓</span>情報処理検定3級</li>
+            <li><span class="cert-icon">✓</span>日本語能力試験 N2</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- フッター -->
+  <footer>
+    <div class="footer-links">
+      <a href="https://github.com/NgaYoteTeeBaYin" target="_blank" rel="noopener noreferrer">GitHubプロフィール（@NgaYoteTeeBaYin）</a>
+    </div>
+    <p>&copy; 2026 テットウ アウン</p>
+  </footer>
+
+</body>
+</html>
